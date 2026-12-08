@@ -11,8 +11,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:calc(100vw / 192)}
 body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg1);color:var(--txt);width:100vw;height:56.25vw;max-height:100vh;overflow:hidden;cursor:default}
-#home{position:absolute;inset:0;padding:3.4rem 4.5rem 5rem;display:flex;flex-direction:column;justify-content:space-between;
- background:radial-gradient(120rem 60rem at 85% -10%,#3a1d14 0%,transparent 60%),radial-gradient(90rem 50rem at 0% 110%,#132a22 0%,transparent 60%),linear-gradient(#10141b,#0b0e13)}
+#bg{position:absolute;inset:0;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 2.5s ease}
+.scene.on{opacity:1}
+.scene svg{width:100%;height:100%;display:block}
+#dim{position:absolute;inset:0;background:linear-gradient(rgba(5,7,12,.55),rgba(5,7,12,.35) 45%,rgba(5,7,12,.65));transition:opacity 1s}
+#home{position:absolute;inset:0;padding:3.4rem 4.5rem 5rem;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 .3rem 1.2rem rgba(0,0,0,.5)}
+#home.hide{display:none}
 .top{display:flex;gap:3rem;align-items:stretch}
 .clockBox{flex:1.35;display:flex;flex-direction:column;justify-content:center}
 .greet{font-size:2.6rem;color:var(--dim)}
@@ -20,36 +25,29 @@ body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;background:var(--b
 .clock small{font-size:4rem;font-weight:700;color:var(--gold);margin-bottom:2rem}
 .date{font-size:3rem;font-weight:500;margin-top:.8rem}
 .date b{color:var(--gold);font-weight:700}
-.prayBox{flex:1;background:var(--card);border:.15rem solid var(--line);border-radius:2.4rem;padding:2.4rem 2.8rem;display:flex;flex-direction:column;gap:1.6rem}
+.prayBox{flex:1;background:rgba(10,12,18,.55);backdrop-filter:blur(1.2rem);-webkit-backdrop-filter:blur(1.2rem);border:.15rem solid var(--line);border-radius:2.4rem;padding:2.4rem 2.8rem;display:flex;flex-direction:column;gap:1.6rem}
 .next{display:flex;justify-content:space-between;align-items:center}
 .next .lbl{font-size:2.2rem;color:var(--dim)}
 .next .nm{font-size:4.6rem;font-weight:800}
 .next .cd{font-size:4.2rem;font-weight:700;color:var(--gold);direction:ltr}
 .city{font-size:2rem;color:var(--dim)}
 .plist{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
-.p{background:rgba(0,0,0,.25);border-radius:1.4rem;padding:1.2rem .4rem;text-align:center}
+.p{background:rgba(0,0,0,.35);border-radius:1.4rem;padding:1.2rem .4rem;text-align:center}
 .p .a{font-size:2rem;color:var(--dim)}
 .p .b{font-size:2.8rem;font-weight:700;direction:ltr}
 .p.on{background:var(--gold);color:#1a1208}.p.on .a{color:#3b2a10}
-.secT{font-size:2.4rem;color:var(--dim);margin-bottom:1.2rem}
+.secT{font-size:2.4rem;color:#d8d2c6;margin-bottom:1.2rem}
 .apps{display:flex;gap:2rem}
 .app{flex:1;height:21rem;border-radius:2.2rem;border:.4rem solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;font-size:3.2rem;font-weight:800;color:#fff;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
 .app i{font-style:normal;font-size:5rem;line-height:1}
 .tools{display:flex;gap:2rem}
-.tool{flex:1;height:12rem;border-radius:1.8rem;background:var(--card);border:.4rem solid transparent;display:flex;align-items:center;justify-content:center;gap:1.2rem;font-size:2.8rem;font-weight:700;cursor:pointer;transition:transform .15s,border-color .15s}
+.tool{flex:1;height:12rem;border-radius:1.8rem;background:rgba(10,12,18,.55);backdrop-filter:blur(1.2rem);-webkit-backdrop-filter:blur(1.2rem);border:.4rem solid transparent;display:flex;align-items:center;justify-content:center;gap:1.2rem;font-size:2.8rem;font-weight:700;cursor:pointer;transition:transform .15s,border-color .15s}
 .tool i{font-style:normal;font-size:3.6rem}
 .f:focus,.f.sel{outline:none;border-color:#fff!important;transform:scale(1.06);box-shadow:0 0 0 .5rem rgba(255,255,255,.15),0 1.5rem 4rem rgba(0,0,0,.5);z-index:2}
 .hint{position:absolute;bottom:1.4rem;left:4.5rem;font-size:1.8rem;color:#6d6860}
 /* اللوحة الجدارية */
-#wall{position:absolute;inset:0;z-index:10;display:none;overflow:hidden;transition:background 2s}
+#wall{position:absolute;inset:0;z-index:10;display:none;overflow:hidden}
 #wall.show{display:block}
-.sky{position:absolute;inset:0;transition:opacity 2s}
-.stars{position:absolute;inset:0}
-.star{position:absolute;width:.35rem;height:.35rem;border-radius:50%;background:#fff;animation:tw 3s infinite alternate}
-@keyframes tw{from{opacity:.2}to{opacity:1}}
-.moon{position:absolute;top:12rem;right:22rem;width:16rem;height:16rem;border-radius:50%;box-shadow:-3.4rem 1.2rem 0 0 #f3dca6;transform:rotate(-15deg)}
-.sun{position:absolute;top:10rem;right:24rem;width:16rem;height:16rem;border-radius:50%;background:radial-gradient(#fff7d6,#ffd36b 60%,rgba(255,200,90,0) 72%)}
-.dune{position:absolute;left:-10%;width:120%;border-radius:50% 50% 0 0}
 .shade{position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .wallInfo{position:absolute;left:6rem;bottom:7rem;text-shadow:0 .3rem 1.5rem rgba(0,0,0,.6);text-align:left;direction:rtl}
 .wclock{font-size:20rem;font-weight:800;line-height:1;direction:ltr;text-shadow:0 1rem 4rem rgba(0,0,0,.4)}
@@ -75,6 +73,7 @@ body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;background:var(--b
 </style>
 </head>
 <body>
+<div id="bg"><div class="scene" id="sA"></div><div class="scene" id="sB"></div><div id="dim"></div></div>
 
 <div id="home">
   <div class="top">
@@ -99,8 +98,8 @@ body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;background:var(--b
       <div class="app f" tabindex="0" data-url="https://www.youtube.com" style="background:#d3262b"><i>▶</i>يوتيوب</div>
       <div class="app f" tabindex="0" data-url="https://shahid.mbc.net/ar" style="background:#1f9d57"><i>◉</i>شاهد</div>
       <div class="app f" tabindex="0" data-url="https://www.netflix.com" style="background:#1b1b1b"><i>◼</i>نتفليكس</div>
+      <div class="app f" tabindex="0" data-url="https://play.google.com/store/apps?hl=ar" style="background:linear-gradient(135deg,#0f9d58,#1a73e8 55%,#f4b400)"><i>▷</i>قوقل بلاي</div>
       <div class="app f" tabindex="0" data-url="https://www.google.com" style="background:#2f6fe0"><i>🔍</i>بحث قوقل</div>
-      <div class="app f" tabindex="0" data-url="https://gdtvthrvg.github.io/Zzzzzz/" style="background:linear-gradient(135deg,#6b1cc7,#e2346d)"><i>🏁</i>RPMX</div>
     </div>
   </div>
 
@@ -113,11 +112,6 @@ body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;background:var(--b
 </div>
 
 <div id="wall">
-  <div class="sky" id="sky"></div>
-  <div class="stars" id="stars"></div>
-  <div id="orb"></div>
-  <div class="dune" style="bottom:-14rem;height:34rem;background:#3b2a3f" id="d1"></div>
-  <div class="dune" style="bottom:-20rem;height:30rem;left:-30%;background:#2a1d2e" id="d2"></div>
   <div class="shade"></div>
   <div class="wzikr" id="wzikr"></div>
   <div class="wallInfo">
@@ -280,17 +274,35 @@ var fired={};
 /* ===== اللوحة الجدارية ===== */
 var wallOn=false,lastAct=Date.now(),zi=0;
 function wake(){lastAct=Date.now()}
-function enterWall(){wallOn=true;document.getElementById('wall').classList.add('show');drawScene();rotZ()}
-function exitWall(){wallOn=false;document.getElementById('wall').classList.remove('show');lastAct=Date.now();setTimeout(focusFirst,30)}
-(function(){var s=document.getElementById('stars'),h='';for(var i=0;i<90;i++)h+='<div class="star" style="top:'+(Math.random()*60)+'%;left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*3)+'s"></div>';s.innerHTML=h})();
-function drawScene(){var now=new Date(),P=curP,sky=document.getElementById('sky'),orb=document.getElementById('orb'),st=document.getElementById('stars'),d1=document.getElementById('d1'),d2=document.getElementById('d2');
- if(!P)return;
- if(now<P.fajr||now>=P.maghrib){sky.style.background='linear-gradient(#070b1f,#1b1640 60%,#3a2346)';orb.className='moon';st.style.display='block';d1.style.background='#2b2035';d2.style.background='#1a1322'}
- else if(now<P.sunrise||now>=new Date(P.maghrib-45*60000)){sky.style.background='linear-gradient(#2a2457,#c2577a 55%,#f4a65f)';orb.className='sun';orb.style.top='34rem';st.style.display='none';d1.style.background='#8a4a3a';d2.style.background='#5e3127'}
- else{sky.style.background='linear-gradient(#3d8fd6,#8cc6ee 60%,#f2dcb0)';orb.className='sun';orb.style.top='10rem';st.style.display='none';d1.style.background='#e0a86a';d2.style.background='#c98a4b'}
- if(orb.className=='moon')orb.style.top='12rem'}
+function enterWall(){wallOn=true;document.getElementById('wall').classList.add('show');document.getElementById('home').classList.add('hide');document.getElementById('dim').style.opacity=0;rotZ()}
+function exitWall(){wallOn=false;document.getElementById('wall').classList.remove('show');document.getElementById('home').classList.remove('hide');document.getElementById('dim').style.opacity=1;lastAct=Date.now();setTimeout(focusFirst,30)}
 function rotZ(){var l=isMorning()?AM:PM,w=document.getElementById('wzikr');w.style.opacity=0;setTimeout(function(){w.textContent='﴿ '+l[zi%l.length][0]+' ﴾';w.style.opacity=.9;zi++},900)}
-setInterval(function(){if(wallOn){rotZ();drawScene()}},45000);
+setInterval(function(){if(wallOn)rotZ()},45000);
+
+
+/* ===== المشاهد المتبدلة ===== */
+function rnd(a,b){return a+Math.random()*(b-a)}
+function starsSvg(n,maxY,op){var h='';for(var i=0;i<n;i++)h+='<circle cx="'+rnd(0,1920).toFixed(0)+'" cy="'+rnd(0,maxY).toFixed(0)+'" r="'+rnd(1,2.8).toFixed(1)+'" fill="#fff" opacity="'+rnd(.3,op).toFixed(2)+'"><animate attributeName="opacity" values="'+rnd(.1,.4).toFixed(2)+';'+op+';'+rnd(.1,.4).toFixed(2)+'" dur="'+rnd(2,5).toFixed(1)+'s" repeatCount="indefinite"/></circle>';return h}
+function sky(id,stops){var g='<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">';stops.forEach(function(c,i){g+='<stop offset="'+(i/(stops.length-1))+'" stop-color="'+c+'"/>'});return '<defs>'+g+'</linearGradient></defs><rect width="1920" height="1080" fill="url(#'+id+')"/>'}
+function dunes(c){return '<path d="M0 800 Q420 690 900 780 T1920 740 V1080 H0Z" fill="'+c[0]+'"/><path d="M0 900 Q560 790 1100 880 T1920 860 V1080 H0Z" fill="'+c[1]+'"/><path d="M0 990 Q700 900 1300 980 T1920 960 V1080 H0Z" fill="'+c[2]+'"/>'}
+function palm(x,y,k,c){var tx=x+30*k,ty=y-330*k,h='<path d="M'+x+' '+y+' Q'+(x+40*k)+' '+(y-170*k)+' '+tx+' '+ty+'" stroke="'+c+'" stroke-width="'+(16*k)+'" fill="none" stroke-linecap="round"/>';
+ [[-170,40],[-130,-30],[-60,-70],[20,-80],[100,-50],[160,10],[190,70],[-200,100]].forEach(function(f){h+='<path d="M'+tx+' '+ty+' q'+(f[0]*.45*k)+' '+(-90*k)+' '+(f[0]*k)+' '+(f[1]*.5*k+15*k)+'" stroke="'+c+'" stroke-width="'+(11*k)+'" fill="none" stroke-linecap="round"/>'});return h}
+function crescent(x,y,r,col,id){return '<defs><mask id="'+id+'"><rect width="1920" height="1080" fill="#fff"/><circle cx="'+(x+r*.45)+'" cy="'+(y-r*.2)+'" r="'+r+'" fill="#000"/></mask></defs><circle cx="'+x+'" cy="'+y+'" r="'+(r*1.6)+'" fill="'+col+'" opacity=".08"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" mask="url(#'+id+')"/>'}
+function sunSvg(x,y,r,id,c1,c2){return '<defs><radialGradient id="'+id+'"><stop offset="0" stop-color="'+c1+'"/><stop offset=".45" stop-color="'+c2+'"/><stop offset="1" stop-color="'+c2+'" stop-opacity="0"/></radialGradient></defs><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+id+')"/>'}
+function cloud(x,y,k){return '<g fill="#fff" opacity=".85"><ellipse cx="'+x+'" cy="'+y+'" rx="'+(110*k)+'" ry="'+(40*k)+'"/><ellipse cx="'+(x+60*k)+'" cy="'+(y-30*k)+'" rx="'+(70*k)+'" ry="'+(45*k)+'"/><ellipse cx="'+(x-50*k)+'" cy="'+(y-20*k)+'" rx="'+(55*k)+'" ry="'+(35*k)+'"/></g>'}
+var SCENES=[
+ function(){return sky('g1',['#070b1f','#1b1640','#3a2346'])+starsSvg(140,650,1)+crescent(1480,240,85,'#f3dca6','m1')+dunes(['#3b2a3f','#2b2035','#1a1322'])},
+ function(){return sky('g2',['#2a2457','#c2577a','#f4a65f'])+sunSvg(960,780,260,'r2','#fff4c9','#ffb347')+dunes(['#8a4a3a','#5e3127','#3d1f1a'])+palm(220,1000,1.3,'#22100c')+palm(380,1030,.9,'#22100c')+palm(1700,1010,1.15,'#22100c')},
+ function(){return sky('g3',['#3d8fd6','#8cc6ee','#f2dcb0'])+sunSvg(1560,210,190,'r3','#ffffff','#ffd36b')+cloud(420,220,1.2)+cloud(980,140,.8)+cloud(1250,300,1)+dunes(['#e0a86a','#c98a4b','#a86c34'])},
+ function(){return sky('g4',['#1d2b4a','#7a4b7a','#e07a5f'])+starsSvg(40,300,.7)+'<path d="M0 760 L260 520 L420 640 L640 430 L900 700 L1150 480 L1400 650 L1650 500 L1920 690 V1080 H0Z" fill="#4a3a5a"/><path d="M0 860 L300 650 L560 800 L820 620 L1100 830 L1380 640 L1700 820 L1920 720 V1080 H0Z" fill="#33284a"/><path d="M0 960 L400 840 L800 940 L1200 850 L1600 950 L1920 880 V1080 H0Z" fill="#1f1830"/>'},
+ function(){return sky('g5',['#0b1d2a','#163a44','#1f4a4f'])+starsSvg(90,500,.9)+'<circle cx="420" cy="230" r="80" fill="#f6ecd0"/><circle cx="420" cy="230" r="140" fill="#f6ecd0" opacity=".07"/><ellipse cx="960" cy="1000" rx="700" ry="70" fill="#2c6a74" opacity=".55"/><ellipse cx="430" cy="1000" rx="40" ry="8" fill="#f6ecd0" opacity=".35"/><path d="M0 960 Q960 900 1920 960 V1080 H0Z" fill="#06110f"/>'+palm(1300,980,1.4,'#06110f')+palm(1520,990,1.1,'#06110f')+palm(1720,970,1.5,'#06110f')+palm(150,985,1,'#06110f')},
+ function(){return sky('g6',['#0e1a3a','#3b4f8a','#e8a0a0'])+starsSvg(60,380,.6)+sunSvg(1300,900,220,'r6','#fff0d0','#f6b38a')+dunes(['#2c2f4d','#232540','#16182b'])}
+];
+var sIdx=0,sFront='sA';
+function showScene(){var back=sFront=='sA'?'sB':'sA',el=document.getElementById(back);
+ el.innerHTML='<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+SCENES[sIdx%SCENES.length]()+'</svg>';
+ el.classList.add('on');document.getElementById(sFront).classList.remove('on');sFront=back;sIdx++}
+showScene();setInterval(showScene,20000);
 
 /* ===== الدورة الرئيسية ===== */
 var curP=null,todayKey='';
